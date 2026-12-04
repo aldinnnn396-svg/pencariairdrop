@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Pencari Airdrop — channel Telegram info airdrop, link referral, partner, dan kontak admin." />
+    <link rel="icon" href="data:," />
+    <title>Pencari Airdrop — Link Channel, Referral &amp; Partner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        /* Palet satu tema penuh — hitam–perak–emas–teal, sama dari hero
+           sampai footer di semua mode, biar warna merata di seluruh halaman */
+        --bg: #0b141c;
+        --surface: #16222f;
+        --surface-2: #1f2d3f;
+        --ink: #edf2f6;
+        --ink-soft: #a7b8c6;
+        --line: #2b3d50;
+        --accent: #4fc3f7;
+        --accent-strong: #81d4fa;
+        --accent-soft: #1b2a38;
+        --gold: #f2b63d;
+        --gold-bright: #f0b93e;
+        --gold-soft: #33270e;
+        --charcoal: #131a21;
+        --charcoal-2: #1d2733;
+        --silver: #c7d2dc;
+        --tg: #229ed9;
+        --tg-dark: #1b87bd;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #080d13;
+          --surface: #131e2a;
+          --surface-2: #1c2a3a;
+          --line: #28394d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        /* Warna dibagi rata sepanjang halaman: teal gelap di bawah hero,
+           lalu hitam–perak dengan semburat emas & teal halus yang berulang
+           di tiap bagian — bukan cuma numpuk di hero */
+        background:
+          radial-gradient(560px 300px at 88% 30%, rgba(240, 185, 62, .07), transparent 70%),
+          radial-gradient(620px 340px at 8% 52%, rgba(29, 122, 106, .16), transparent 70%),
+          radial-gradient(560px 300px at 92% 74%, rgba(34, 158, 217, .08), transparent 70%),
+          radial-gradient(620px 340px at 10% 94%, rgba(240, 185, 62, .06), transparent 70%),
+          linear-gradient(180deg, #12242b 0%, var(--bg) 34%, #0a1210 68%, var(--bg) 100%);
+        background-color: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      a { color: inherit; }
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 0 20px 56px;
+      }
+
+      /* ---------- Hero: langit malam hitam–perak (serasi logo) ---------- */
+      .hero-band {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.9) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 28% 64%, rgba(255,255,255,.7) 50%, transparent 51%),
+          radial-gradient(2px 2px at 44% 14%, rgba(255,255,255,.8) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 63% 38%, rgba(255,255,255,.65) 50%, transparent 51%),
+          radial-gradient(2px 2px at 78% 18%, rgba(255,255,255,.85) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 88% 55%, rgba(255,255,255,.6) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 6% 52%, rgba(255,255,255,.55) 50%, transparent 51%),
+          radial-gradient(2px 2px at 95% 30%, rgba(255,255,255,.7) 50%, transparent 51%),
+          linear-gradient(180deg, #05080c 0%, #10161f 46%, #17323a 78%, #1d4a42 100%);
+        color: #eef3f7;
+      }
+      .hero-band .cloud {
+        position: absolute;
+        color: #ffffff;
+        pointer-events: none;
+      }
+      .cloud-a { width: 190px; top: 34px; left: -46px; opacity: .92; }
+      .cloud-b { width: 150px; top: 96px; right: -34px; opacity: .85; }
+      .cloud-c { width: 110px; bottom: 118px; left: 6%; opacity: .5; }
+      .cloud-d { width: 130px; bottom: 150px; right: 8%; opacity: .45; }
+      @media (max-width: 520px) {
+        .cloud-a { width: 130px; }
+        .cloud-b { width: 104px; top: 70px; }
+        .cloud-c, .cloud-d { display: none; }
+      }
+      .hero-band .hills {
+        position: absolute;
+        left: 0; right: 0; bottom: -2px;
+        width: 100%;
+        height: 108px;
+        display: block;
+        pointer-events: none;
+      }
+      .hero {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 54px 20px 128px;
+      }
+      .avatar {
+        width: 136px;
+        height: 136px;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        display: block;
+        object-fit: cover;
+        border: 3px solid rgba(230, 238, 245, .85);
+        box-shadow: 0 0 0 6px rgba(255,255,255,.08), 0 18px 44px rgba(0,0,0,.55), 0 0 34px rgba(240,185,62,.28);
+      }
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(34px, 8vw, 48px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.12;
+        color: #ffffff;
+      }
+      .hero h1 .gold-word { color: var(--gold-bright); }
+      .hero p {
+        margin: 0 auto;
+        max-width: 480px;
+        color: #c3d2de;
+        font-size: 16px;
+      }
+      .hero-cta {
+        margin-top: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+      }
+      .btn-hero {
+        background: #ffffff;
+        color: #10161d;
+        border-radius: 999px;
+        box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      }
+      .btn-hero svg { color: var(--tg); }
+      .btn-hero:hover { background: #e8eef3; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 14px 22px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 16px;
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+        font-family: inherit;
+        transition: transform 0.12s ease, background 0.12s ease;
+      }
+      .btn:active { transform: scale(0.985); }
+      .btn-tg { background: var(--tg); color: #fff; }
+      .btn-tg:hover { background: var(--tg-dark); }
+      .btn svg { width: 22px; height: 22px; flex: none; }
+      .hero-note { font-size: 13px; color: #aebfcd !important; margin: 2px 0 0; }
+
+      /* ---------- Join card (menumpuk di atas hero, gaya referensi) ---------- */
+      .join-card {
+        position: relative;
+        z-index: 2;
+        margin-top: -56px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: linear-gradient(135deg, #241a08 0%, #171310 55%, #10161d 100%);
+        border: 1px solid rgba(240, 185, 62, .45);
+        border-radius: 20px;
+        box-shadow: 0 20px 44px rgba(9, 13, 18, .35);
+        padding: 18px;
+        text-align: left;
+        color: #f4ead2;
+      }
+      .join-card img {
+        width: 76px; height: 76px; flex: none;
+        border-radius: 14px;
+        object-fit: cover;
+        border: 1px solid rgba(255,255,255,.25);
+      }
+      .join-card .jc-body { flex: 1; min-width: 0; }
+      .join-card p { margin: 0 0 12px; font-size: 14.5px; font-weight: 600; }
+      .btn-join {
+        background: var(--gold-bright);
+        color: #241a08;
+        box-shadow: 0 8px 20px rgba(0,0,0,.3);
+      }
+      .btn-join:hover { background: #ffc95e; }
+      .btn-sm {
+        min-height: 40px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-size: 14px;
+      }
+      .btn-sm svg { width: 17px; height: 17px; }
+      @media (max-width: 520px) {
+        .join-card { flex-direction: column; text-align: center; }
+        .join-card .jc-body { display: flex; flex-direction: column; align-items: center; }
+      }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 44px; }
+      .section-head { margin-bottom: 16px; }
+      .section-head h2 {
+        margin: 0 0 4px;
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .section-head p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+      /* ---------- Panel keunggulan: emas, gaya referensi ---------- */
+      .panel {
+        background: linear-gradient(160deg, #d99a17 0%, #c07f0c 58%, #a96f06 100%);
+        border-radius: 24px;
+        padding: 22px;
+        box-shadow: 0 18px 40px rgba(169, 111, 6, .28);
+      }
+      @media (max-width: 520px) { .panel { padding: 18px; } }
+      .panel .section-head h2 { color: #ffffff; }
+      .panel .section-head p { color: #fbeed3; }
+      .panel .topic {
+        background: #fff6de;
+        color: #2a2118;
+        box-shadow: 0 10px 24px rgba(90, 58, 0, .22);
+        border: 0;
+      }
+      .panel .topic p { color: #6d5a3a; }
+      .panel .topic .ic { background: #2a2118; }
+      .panel .topic .ic svg { stroke: var(--gold-bright); }
+
+      /* ---------- AMA & Partnership ---------- */
+      .ama-card {
+        background: linear-gradient(150deg, var(--charcoal-2) 0%, var(--charcoal) 70%);
+        border: 1px solid rgba(199, 210, 220, .22);
+        border-radius: var(--radius);
+        box-shadow: 0 18px 40px rgba(9, 13, 18, .3);
+        padding: 24px;
+        text-align: center;
+        color: #eef3f7;
+      }
+      .ama-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+      .ama-card p { margin: 0 auto 18px; max-width: 440px; font-size: 14.5px; color: #aebfcd; }
+      .ama-items {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+        text-align: left;
+        align-items: stretch;
+      }
+      .ama-item { height: 100%; }
+      @media (max-width: 520px) { .ama-items { grid-template-columns: 1fr; } }
+      .ama-item {
+        background: rgba(255, 255, 255, .07);
+        border: 1px solid rgba(199, 210, 220, .16);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .ama-item h4 { margin: 0 0 3px; font-size: 15px; font-weight: 700; color: #ffffff; }
+      .ama-item p { margin: 0; font-size: 13px; color: #aebfcd; }
+
+      /* ---------- What the channel shares ---------- */
+      .topics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        align-items: stretch;
+      }
+      .topic {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 14px;
+        text-align: center;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .topic > div:last-child { flex: 1; }
+      .topic .ic {
+        width: 44px; height: 44px;
+        margin: 0 auto 10px;
+        border-radius: 12px;
+        background: var(--charcoal);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .topic .ic svg { width: 24px; height: 24px; stroke: var(--gold-bright); }
+      .topic h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+      .topic p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+      @media (max-width: 520px) {
+        .topics { grid-template-columns: 1fr; }
+        .topic { display: flex; align-items: center; gap: 14px; text-align: left; }
+        .topic .ic { margin: 0; flex: none; }
+      }
+
+      /* ---------- Link cards ---------- */
+      .link-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+        min-height: 96px;
+      }
+      .link-card + .link-card { margin-top: 12px; }
+      .link-card:hover { border-color: var(--gold-bright); }
+      .link-card .logo {
+        width: 52px; height: 52px; flex: none;
+        border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 20px;
+      }
+      .logo-bitget { background: #00c2a8; color: #06281f; }
+      .logo-tg { background: var(--tg); color: #fff; }
+      .logo-tg svg { width: 28px; height: 28px; }
+      .link-card .body { flex: 1; min-width: 0; }
+      .link-card h3 { margin: 0 0 2px; font-size: 16px; font-weight: 700; }
+      .link-card p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+      .link-card .arrow {
+        flex: none;
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: var(--surface-2);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .link-card .arrow svg { width: 18px; height: 18px; stroke: var(--ink-soft); }
+      .badge {
+        display: inline-block;
+        font-size: 11px; font-weight: 700;
+        letter-spacing: 0.04em; text-transform: uppercase;
+        background: var(--gold-soft); color: var(--gold);
+        border-radius: 999px;
+        padding: 3px 9px;
+        margin-bottom: 6px;
+      }
+
+      .ref-box {
+        margin-top: 12px;
+        background: var(--surface);
+        border: 1.5px dashed var(--gold);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        min-height: 96px;
+        box-shadow: var(--shadow);
+      }
+      .ref-box .ref-text { flex: 1; min-width: 180px; }
+      .ref-box .ref-label { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 2px; }
+      .ref-box .ref-code {
+        font-size: 20px; font-weight: 800; letter-spacing: 0.06em; margin: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .btn-copy {
+        background: var(--charcoal);
+        color: #f4ead2;
+        border: 1px solid rgba(240, 185, 62, .45) !important;
+        min-height: 44px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        font-size: 14px;
+      }
+      .btn-copy:hover { background: var(--charcoal-2); }
+
+      /* ---------- Admin ---------- */
+      .admin-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      .admin-card {
+        display: flex; align-items: center; gap: 14px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        text-decoration: none;
+        min-height: 96px;
+        box-shadow: var(--shadow);
+      }
+      .admin-card .avatar-sm {
+        width: 46px; height: 46px; flex: none;
+        border-radius: 50%;
+        background: var(--charcoal);
+        color: var(--gold-bright);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 17px;
+      }
+      .admin-card h3 { margin: 0; font-size: 16px; font-weight: 700; }
+      .admin-card p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 52px;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        font-size: 13px;
+        color: var(--ink-soft);
+      }
+      footer p { margin: 0 0 8px; }
+      footer p:last-child { margin-bottom: 0; }
+
+      /* ---------- Toast ---------- */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(24px + env(safe-area-inset-bottom));
+        transform: translateX(-50%) translateY(16px);
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 14px; font-weight: 600;
+        padding: 12px 20px;
+        border-radius: 999px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 10;
+        white-space: nowrap;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) {
+        .btn, .toast { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero: langit malam hitam–perak dengan awan & bukit, gaya referensi -->
+    <div class="hero-band">
+      <svg class="cloud cloud-a" viewBox="0 0 200 70" fill="currentColor" aria-hidden="true"><path d="M45 62a24 24 0 0 1-4-47.8A36 36 0 0 1 110 8a30 30 0 0 1 28 18 22 22 0 0 1 17 36H45Z"/></svg>
+      <svg class="cloud cloud-b" viewBox="0 0 200 70" fill="currentColor" aria-hidden="true"><path d="M45 62a24 24 0 0 1-4-47.8A36 36 0 0 1 110 8a30 30 0 0 1 28 18 22 22 0 0 1 17 36H45Z"/></svg>
+      <svg class="cloud cloud-c" viewBox="0 0 200 70" fill="currentColor" aria-hidden="true"><path d="M45 62a24 24 0 0 1-4-47.8A36 36 0 0 1 110 8a30 30 0 0 1 28 18 22 22 0 0 1 17 36H45Z"/></svg>
+      <svg class="cloud cloud-d" viewBox="0 0 200 70" fill="currentColor" aria-hidden="true"><path d="M45 62a24 24 0 0 1-4-47.8A36 36 0 0 1 110 8a30 30 0 0 1 28 18 22 22 0 0 1 17 36H45Z"/></svg>
+      <header class="hero">
+        <img class="avatar" src="assets/logo.jpg" alt="Logo channel Pencari Airdrop — roket berparasut dengan koin crypto" width="640" height="640" />
+        <h1>Pencari <span class="gold-word">Airdrop</span></h1>
+        <p>Channel Telegram buat berburu airdrop — info garapan gratis, garapan instan, testnet, dan peluang cuan dari proyek crypto terbaru, dibagikan setiap ada yang worth digarap.</p>
+        <div class="hero-cta">
+          <a class="btn btn-hero" href="https://t.me/Pencariairdrop6" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.7c-.9.4-.8 1.7.1 2l4.3 1.3 1.9 6c.3.9 1.4 1.1 2 .4l2.4-2.6 4.6 3.4c.7.5 1.8.2 2-.7l1.9-15.1ZM8.6 12.3l9.7-6.1c.1 0 .2.1.1.2l-8 7.9-.3 3-1.5-5Z"/></svg>
+            Gabung Channel Telegram
+          </a>
+          <p class="hero-note">Gratis — langsung masuk, tanpa syarat.</p>
+        </div>
+      </header>
+      <svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120 L0 78 Q180 18 360 62 T720 54 T1080 40 T1440 66 L1440 120 Z" fill="#d99a17" opacity="0.55"/>
+        <path d="M0 120 L0 96 Q220 52 470 84 T960 78 T1440 92 L1440 120 Z" fill="#12242b"/>
+      </svg>
+    </div>
+
+    <div class="wrap">
+
+      <!-- Join card -->
+      <div class="join-card">
+        <img src="assets/logo.jpg" alt="" width="640" height="640" />
+        <div class="jc-body">
+          <p>Jadi bagian dari komunitas pemburu airdrop &amp; penggemar crypto.</p>
+          <a class="btn btn-join btn-sm" href="https://t.me/Pencariairdrop6" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.7c-.9.4-.8 1.7.1 2l4.3 1.3 1.9 6c.3.9 1.4 1.1 2 .4l2.4-2.6 4.6 3.4c.7.5 1.8.2 2-.7l1.9-15.1ZM8.6 12.3l9.7-6.1c.1 0 .2.1.1.2l-8 7.9-.3 3-1.5-5Z"/></svg>
+            Join Us!
+          </a>
+        </div>
+      </div>
+
+      <!-- Partner -->
+      <section aria-labelledby="partner">
+        <div class="section-head">
+          <h2 id="partner">Partner</h2>
+          <p>Daftar lewat link partner resmi channel di bawah buat dukung channel ini.</p>
+        </div>
+
+        <a class="link-card" href="https://partner.bitgetapps.com/bg/VNKRTH" target="_blank" rel="noopener">
+          <div class="logo logo-bitget" aria-hidden="true">B</div>
+          <div class="body">
+            <span class="badge">Partner</span>
+            <h3>Daftar Bitget Exchange</h3>
+            <p>Buat akun Bitget lewat link referral resmi channel.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+        </a>
+
+        <div class="ref-box">
+          <div class="ref-text">
+            <p class="ref-label">Kode referral Bitget</p>
+            <p class="ref-code">VNKRTH</p>
+          </div>
+          <button class="btn btn-copy" type="button" id="copyRef">Salin Kode</button>
+        </div>
+      </section>
+
+      <!-- Keunggulan komunitas -->
+      <section aria-labelledby="keunggulan">
+        <div class="panel">
+        <div class="section-head">
+          <h2 id="keunggulan">Keunggulan Komunitas</h2>
+          <p>Yang dibagikan dan bisa diikuti lewat channel ini.</p>
+        </div>
+        <div class="topics">
+          <div class="topic">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 6c-3.5 0-6 2-6 5 0 1 .4 1.9 1 2.6V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-5.4c.6-.7 1-1.6 1-2.6 0-3-2.5-5-6-5Z"/><path d="M9.5 13.5h.01M14.5 13.5h.01"/></svg>
+            </div>
+            <div>
+              <h3>Info Airdrop</h3>
+              <p>Garapan baru dari proyek yang berpotensi bagi-bagi token.</p>
+            </div>
+          </div>
+          <div class="topic">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg>
+            </div>
+            <div>
+              <h3>Testnet &amp; Quest</h3>
+              <p>Testnet, misi, dan quest berhadiah yang bisa digarap dari awal.</p>
+            </div>
+          </div>
+          <div class="topic">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            </div>
+            <div>
+              <h3>Update Garapan</h3>
+              <p>Info snapshot, distribusi, dan deadline biar nggak ketinggalan.</p>
+            </div>
+          </div>
+          <div class="topic">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+            </div>
+            <div>
+              <h3>Garapan Instan</h3>
+              <p>Garapan instan yang cepat digarap dan bisa langsung diklaim tanpa nunggu lama.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- Channel -->
+      <section aria-labelledby="channel">
+        <div class="section-head">
+          <h2 id="channel">Channel &amp; Diskusi</h2>
+          <p>Channel buat info garapan, grup diskusi buat ngobrol dan tanya jawab bareng member.</p>
+        </div>
+        <a class="link-card" href="https://t.me/Pencariairdrop6" target="_blank" rel="noopener">
+          <div class="logo logo-tg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.7c-.9.4-.8 1.7.1 2l4.3 1.3 1.9 6c.3.9 1.4 1.1 2 .4l2.4-2.6 4.6 3.4c.7.5 1.8.2 2-.7l1.9-15.1ZM8.6 12.3l9.7-6.1c.1 0 .2.1.1.2l-8 7.9-.3 3-1.5-5Z"/></svg>
+          </div>
+          <div class="body">
+            <h3>Pencari Airdrop</h3>
+            <p>t.me/Pencariairdrop6 — semua info garapan diposting di sini.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+        </a>
+        <a class="link-card" href="https://t.me/EARNOBROLAN" target="_blank" rel="noopener">
+          <div class="logo logo-tg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.7c-.9.4-.8 1.7.1 2l4.3 1.3 1.9 6c.3.9 1.4 1.1 2 .4l2.4-2.6 4.6 3.4c.7.5 1.8.2 2-.7l1.9-15.1ZM8.6 12.3l9.7-6.1c.1 0 .2.1.1.2l-8 7.9-.3 3-1.5-5Z"/></svg>
+          </div>
+          <div class="body">
+            <span class="badge">Diskusi</span>
+            <h3>Grup Diskusi — EARN OBROLAN</h3>
+            <p>t.me/EARNOBROLAN — ngobrol, diskusi garapan, dan tanya jawab bareng komunitas.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+        </a>
+      </section>
+
+      <!-- AMA & Partnership -->
+      <section aria-labelledby="ama">
+        <div class="section-head">
+          <h2 id="ama">AMA &amp; Partnership</h2>
+          <p>Punya proyek dan mau dikenalkan ke komunitas? Hubungi admin.</p>
+        </div>
+        <div class="ama-card">
+          <div class="ama-items">
+            <div class="ama-item">
+              <h4>Sesi AMA</h4>
+              <p>Sesi tanya jawab bareng komunitas buat memperkenalkan proyekmu.</p>
+            </div>
+            <div class="ama-item">
+              <h4>Partnership</h4>
+              <p>Kerja sama promosi dan kolaborasi lain bareng channel Pencari Airdrop.</p>
+            </div>
+          </div>
+          <a class="btn btn-tg" href="https://t.me/Ohsit1" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.7c-.9.4-.8 1.7.1 2l4.3 1.3 1.9 6c.3.9 1.4 1.1 2 .4l2.4-2.6 4.6 3.4c.7.5 1.8.2 2-.7l1.9-15.1ZM8.6 12.3l9.7-6.1c.1 0 .2.1.1.2l-8 7.9-.3 3-1.5-5Z"/></svg>
+            Chat Admin — @Ohsit1
+          </a>
+        </div>
+      </section>
+
+      <!-- Admin -->
+      <section aria-labelledby="admin">
+        <div class="section-head">
+          <h2 id="admin">Hubungi Admin</h2>
+          <p>Tanya-tanya soal garapan atau kerja sama, chat admin langsung.</p>
+        </div>
+        <div class="admin-grid">
+          <a class="admin-card" href="https://t.me/Ohsit1" target="_blank" rel="noopener">
+            <span class="avatar-sm" aria-hidden="true">O</span>
+            <span>
+              <h3>@Ohsit1</h3>
+              <p>Admin — Telegram</p>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <p><strong>Catatan:</strong> Semua info di channel bersifat informasi, bukan saran keuangan. Selalu riset sendiri (DYOR) sebelum ikut garapan apa pun, dan jangan pernah bagikan seed phrase atau private key ke siapa pun — admin tidak akan pernah memintanya.</p>
+        <p>© 2026 Pencari Airdrop</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Kode referral tersalin</div>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('copyRef');
+        var toast = document.getElementById('toast');
+        var timer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          clearTimeout(timer);
+          timer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+        }
+        btn.addEventListener('click', function () {
+          var code = 'VNKRTH';
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = code;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('Kode referral tersalin: ' + code); }
+            catch (e) { showToast('Kode referral: ' + code); }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () {
+              showToast('Kode referral tersalin: ' + code);
+            }, fallback);
+          } else {
+            fallback();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
